@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>578cf00c-1544-4b08-aeb7-d8839deb87e0</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Krampus.Application\Krampus.Application.csproj" />
+    <ProjectReference Include="..\Krampus.Domain\Krampus.Domain.csproj" />
+    <ProjectReference Include="..\Krampus.Infrastructure\Krampus.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Krampus-cqrs\Krampus.cqrs\Krampus.cqrs.csproj" />
+  </ItemGroup>
+
+</Project>

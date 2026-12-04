@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Krampus.API/Krampus.API.csproj" />
+  <Project Path="Krampus.Application/Krampus.Application.csproj" />
+  <Project Path="Krampus.Domain/Krampus.Domain.csproj" />
+  <Project Path="Krampus.Infrastructure/Krampus.Infrastructure.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Krampus-cqrs\Krampus.cqrs\Krampus.cqrs.csproj" />
+    <ProjectReference Include="..\Krampus.Domain\Krampus.Domain.csproj" />
+    <ProjectReference Include="..\Krampus.Infrastructure\Krampus.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

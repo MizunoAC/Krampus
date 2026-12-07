@@ -8,14 +8,14 @@ using Krampus.Domain.Repository;
 
 namespace Krampus.Application.Command;
 
-public class RegisterNewUserCommand(UserDto userDto) : ICommand<bool>
+public class RegisterNewUserCommand(UserDto userDto) : ICommand<ApiResponse>
 {
     public UserDto UserDto { get; } = userDto;
 }
 
-public class RegisterNewUserCommandHandler(IUserRepository _userRepository, IUnitOfWork uow, IPasswordHash hasher) : ICommandHandler<RegisterNewUserCommand, bool>
+public class RegisterNewUserCommandHandler(IUserRepository _userRepository, IUnitOfWork uow, IPasswordHash hasher) : ICommandHandler<RegisterNewUserCommand, ApiResponse>
 {
-    public async Task<bool> Handle(RegisterNewUserCommand command, CancellationToken cancellationToken)
+    public async Task<ApiResponse> Handle(RegisterNewUserCommand command, CancellationToken cancellationToken)
     {
         if (await _userRepository.EmailExistsAsync(command.UserDto.Email, cancellationToken))
             throw new ConflictException("Email already registered.");
@@ -27,7 +27,9 @@ public class RegisterNewUserCommandHandler(IUserRepository _userRepository, IUni
         hasher.SetPassword(user, command.UserDto.Password);
 
         _userRepository.Add(user);
+
         await uow.SaveChangesAsync(cancellationToken);
-        return true;
+        
+        return ApiResponse.Ok("User registered successfully.");
     }
 }

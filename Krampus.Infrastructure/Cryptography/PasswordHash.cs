@@ -35,4 +35,11 @@ public class PasswordHash(IConfiguration configuration) : IPasswordHash
         return HMACSHA256.HashData(_pepper, encriptedPassword);
     }
 
+    public bool VerifyPassword(User user, string password)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(password);
+        var encriptedPassword = EncriptPassword(password, user.Salt);
+        return CryptographicOperations.FixedTimeEquals(encriptedPassword, user.PasswordHash);
+    }
+
 }

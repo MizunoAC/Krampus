@@ -8,6 +8,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<Orders> Orders => Set<Orders>();
+    public DbSet<Category> Categories => Set<Category>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -15,4 +18,5 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // so each new table only needs its own configuration class
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
+    public bool HasChanges() => ChangeTracker.HasChanges();
 }

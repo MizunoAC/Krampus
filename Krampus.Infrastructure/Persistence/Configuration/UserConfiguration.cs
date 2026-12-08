@@ -6,44 +6,44 @@ namespace Krampus.Infrastructure.Persistence.Configuration;
 
 public class UserConfiguration : IEntityTypeConfiguration<User>
 {
-    public void Configure(EntityTypeBuilder<User> builder)
+    public void Configure(EntityTypeBuilder<User> b)
     {
-        builder.ToTable("Users", "dbo");
+        b.ToTable("Users", "dbo");
 
-        builder.HasKey(x => x.Id).HasName("PK_Users");
+        b.HasKey(x => x.Id).HasName("PK_Users");
 
         // The database generates the value; EF omits it from the INSERT and reads it back
-        builder.Property(x => x.Id)
+        b.Property(x => x.Id)
             .HasDefaultValueSql("NEWSEQUENTIALID()");
 
-        builder.Property(x => x.Email)
+        b.Property(x => x.Email)
             .HasMaxLength(256)
             .IsRequired();
 
-        builder.Property(x => x.PasswordHash)
+        b.Property(x => x.PasswordHash)
             .HasMaxLength(32)
             .IsRequired();
 
-        builder.Property(x => x.Salt)
+        b.Property(x => x.Salt)
             .HasMaxLength(16)
             .IsRequired();
 
-        builder.Property(x => x.DisplayName)
+        b.Property(x => x.DisplayName)
             .HasMaxLength(100)
             .IsRequired();
 
         // Enum stored as text ('Buyer', 'Seller', 'Admin'), matching the CHECK constraint
-        builder.Property(x => x.Role)
+        b.Property(x => x.Role)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsUnicode(false)
             .IsRequired();
 
-        builder.Property(x => x.CreatedAt)
+        b.Property(x => x.CreatedAt)
             .HasColumnType("datetime2(0)")
             .HasDefaultValueSql("SYSUTCDATETIME()");
 
-        builder.HasIndex(x => x.Email)
+        b.HasIndex(x => x.Email)
             .IsUnique()
             .HasDatabaseName("UQ_Users_Email");
     }

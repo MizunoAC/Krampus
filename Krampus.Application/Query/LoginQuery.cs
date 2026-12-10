@@ -1,6 +1,6 @@
-﻿using Krampus.Application.Exceptions;
+﻿using Krampus.Application.Contracts;
+using Krampus.Application.Exceptions;
 using Krampus.cqrs;
-using Krampus.Domain;
 using Krampus.Domain.Dto;
 using Krampus.Domain.Repository;
 

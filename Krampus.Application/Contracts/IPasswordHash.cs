@@ -1,6 +1,6 @@
 ﻿using Krampus.Domain.Entities;
 
-namespace Krampus.Domain
+namespace Krampus.Application.Contracts
 {
     public interface IPasswordHash
     {

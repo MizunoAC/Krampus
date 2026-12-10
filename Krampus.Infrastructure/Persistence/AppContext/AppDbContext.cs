@@ -1,10 +1,11 @@
-﻿using Krampus.Domain.Entities;
+﻿using Krampus.Application.Contracts;
+using Krampus.Domain.Entities;
 using Krampus.Domain.Repository;
 using Microsoft.EntityFrameworkCore;
 
 namespace Krampus.Infrastructure.Persistence.AppContext;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IUnitOfWork
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IUnitOfWork, IAppDbContext
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();

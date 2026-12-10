@@ -1,4 +1,4 @@
-﻿namespace Krampus.Application
+﻿namespace Krampus.Application.Contracts
 {
     public interface ICurrentUser
     {

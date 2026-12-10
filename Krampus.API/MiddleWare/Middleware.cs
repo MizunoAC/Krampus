@@ -1,5 +1,4 @@
 ﻿using Krampus.Application.Exceptions;
-using Krampus.Application;
 using Microsoft.AspNetCore.Diagnostics;
 
 namespace Krampus.API.MiddleWare

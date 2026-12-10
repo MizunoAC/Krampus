@@ -1,4 +1,4 @@
-﻿using Krampus.Application;
+﻿using Krampus.Application.Contracts;
 using Krampus.Application.Exceptions;
 using System.Security.Claims;
 

@@ -1,4 +1,4 @@
-﻿using Krampus.Domain;
+﻿using Krampus.Application.Contracts;
 using Krampus.Domain.Dto;
 using Krampus.Domain.Entities;
 using Microsoft.Extensions.Configuration;

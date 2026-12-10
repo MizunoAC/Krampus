@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Krampus.Application\Krampus.Application.csproj" />
     <ProjectReference Include="..\Krampus.Domain\Krampus.Domain.csproj" />
   </ItemGroup>
 

@@ -1,9 +1,8 @@
 using Krampus.API.MiddleWare;
 using Krampus.API.Security;
-using Krampus.Application;
 using Krampus.Application.Command;
+using Krampus.Application.Contracts;
 using Krampus.cqrs;
-using Krampus.Domain;
 using Krampus.Domain.Repository;
 using Krampus.Infrastructure.Cryptography;
 using Krampus.Infrastructure.Persistence;
@@ -25,11 +24,9 @@ var rsaSecurityKey = new RsaSecurityKey(rsa);
 // Add services to the container.
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddCqrs(typeof(RegisterNewUserCommand).Assembly);
 builder.Services.AddOpenApi();
-
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(o =>
@@ -74,8 +71,6 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/openapi/v1.json", "v1");
     });
 }
-
-
 
 app.UseHttpsRedirection();
 

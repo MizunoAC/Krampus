@@ -1,8 +1,8 @@
-﻿using Krampus.Application.Exceptions;
+﻿using Krampus.Application.Contracts;
+using Krampus.Application.Exceptions;
 using Krampus.cqrs;
 using Krampus.Domain.Dto;
 using Krampus.Domain.Enums;
-using Krampus.Infrastructure.Persistence.AppContext;
 using Microsoft.EntityFrameworkCore;
 
 namespace Krampus.Application.Query;
@@ -11,7 +11,7 @@ public class GetProductsQuery : IQuery<ApiResponse<IReadOnlyList<ProductDto>>>
 {
 }
 
-public class GetProductsQueryHandler(AppDbContext dbContext) : IQueryHandler<GetProductsQuery, ApiResponse<IReadOnlyList<ProductDto>>>
+public class GetProductsQueryHandler(IAppDbContext dbContext) : IQueryHandler<GetProductsQuery, ApiResponse<IReadOnlyList<ProductDto>>>
 {
     public async Task<ApiResponse<IReadOnlyList<ProductDto>>> Handle(GetProductsQuery query, CancellationToken cancellationToken)
     {

@@ -15,7 +15,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Krampus-cqrs\Krampus.cqrs\Krampus.cqrs.csproj" />
     <ProjectReference Include="..\Krampus.Domain\Krampus.Domain.csproj" />
-    <ProjectReference Include="..\Krampus.Infrastructure\Krampus.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
